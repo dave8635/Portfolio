@@ -9,14 +9,15 @@ offset shadow. Dark mode follows your system setting.
 
 ## Featured work
 
+- **GNP (Guess Number Position)** — a two-player number-guessing game with
+  real-time multiplayer, Pass & Play, and Play vs AI, built with Next.js,
+  TypeScript, and Supabase. Live at
+  [gnpapp.vercel.app](https://gnpapp.vercel.app). The featured section
+  includes a small playable mini demo.
 - **Yankee Picks & Aviora** — a production-level inventory management system.
 - **zero_broker** — a broker-free, verification-first residential rental
   marketplace for Addis Ababa.
 - **GlowLuxe** — a MERN cosmetics e-commerce app.
-- **GNP (Guess Number Position)** — a two-player number-guessing game with
-  real-time multiplayer, Pass & Play, and Play vs AI, built with Next.js,
-  TypeScript, and Supabase. Live at
-  [gnpapp.vercel.app](https://gnpapp.vercel.app).
 
 ## Run locally
 

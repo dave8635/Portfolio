@@ -51,7 +51,7 @@
     <!-- 01 On GitHub -->
     <section id="github" aria-labelledby="github-heading">
       <div class="sec-head"><span class="sec-num">01</span><h2 id="github-heading">On GitHub</h2></div>
-      <p class="sec-sub">Four repositories that show the range: a rental marketplace, a cosmetics store, a live multiplayer game, and the inventory system behind my featured work. Full profile: <a href="https://github.com/dave8635" target="_blank" rel="noreferrer">github.com/dave8635</a>.</p>
+      <p class="sec-sub">Four repositories that show the range: a rental marketplace, a cosmetics store, a live multiplayer game, and a production-level inventory system. Full profile: <a href="https://github.com/dave8635" target="_blank" rel="noreferrer">github.com/dave8635</a>.</p>
       <div class="repo-list">
         <div class="repo">
           <div>
@@ -96,34 +96,32 @@
       <div class="sec-head"><span class="sec-num">02</span><h2 id="work-heading">Featured work</h2></div>
       <p class="sec-sub">The build I point to first.</p>
       <div class="featured">
-        <span class="badge">Production-level system</span>
-        <h3>An inventory management system built for <span class="lime">production</span>, not for a demo.</h3>
-        <p>Yankee Picks &amp; Aviora tracks products and stock for real business use. That changes how you build: counts have to be right, low stock has to surface before it becomes a problem, and the system has to stay dependable day after day.</p>
-        <p>It’s the project that taught me to think in systems — data, workflows, and the people relying on both — instead of just screens.</p>
+        <span class="badge">Live now</span>
+        <h3>GNP — crack the code before they crack <span class="lime">yours</span>.</h3>
+        <p>GNP (Guess Number Position) is a two-player number-guessing game. Each player picks a secret 4-digit number, then you take turns guessing: every clue tells you how many digits are correct and in the right position. First to crack the other code wins.</p>
+        <p>It is built with Next.js, TypeScript, and Supabase, with real-time multiplayer, same-phone Pass &amp; Play, and Play vs AI. The equal-guesses rule keeps it fair: if you crack the code, your opponent gets one final equalizing guess, and cracking it in the same number of guesses is a draw.</p>
+        <div class="ctas featured-ctas">
+          <a class="live" href="https://gnpapp.vercel.app" target="_blank" rel="noreferrer">● Live site ↗</a>
+          <a class="btn ghost-light" href="https://github.com/dave8635/GNP" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        </div>
         <div class="mini-cards">
-          <div class="mini"><h4>Accuracy</h4><p>Stock numbers people can trust, because decisions and money depend on them.</p></div>
-          <div class="mini"><h4>Visibility</h4><p>See what’s running low before it runs out, not after a customer asks.</p></div>
-          <div class="mini"><h4>Reliability</h4><p>Built for daily production use, not a one-time classroom demo.</p></div>
+          <div class="mini"><h4>Multiplayer</h4><p>Real-time games against a friend, wherever they are.</p></div>
+          <div class="mini"><h4>Pass &amp; Play</h4><p>Two players, one phone — pass it back and forth each turn.</p></div>
+          <div class="mini"><h4>Play vs AI</h4><p>No opponent handy? Take on the computer instead.</p></div>
         </div>
         <div class="demo">
-          <h4>Mini inventory demo</h4>
-          <p class="note">Sample data for illustration — a tiny taste of the stock workflow behind Yankee Picks &amp; Aviora. Try the + and − buttons.</p>
-          <div class="demo-row">
-            <span class="item">Sample item A</span>
-            <span class="status">In stock</span>
-            <span class="qty"><button type="button" data-dec aria-label="Decrease Sample item A">−</button><output>18</output><button type="button" data-inc aria-label="Increase Sample item A">+</button></span>
-          </div>
-          <div class="demo-row">
-            <span class="item">Sample item B</span>
-            <span class="status">In stock</span>
-            <span class="qty"><button type="button" data-dec aria-label="Decrease Sample item B">−</button><output>7</output><button type="button" data-inc aria-label="Increase Sample item B">+</button></span>
-          </div>
-          <div class="demo-row">
-            <span class="item">Sample item C</span>
-            <span class="status low">Low stock</span>
-            <span class="qty"><button type="button" data-dec aria-label="Decrease Sample item C">−</button><output>3</output><button type="button" data-inc aria-label="Increase Sample item C">+</button></span>
-          </div>
-          <button class="reset" id="demo-reset" type="button">Reset demo</button>
+          <h4>Mini GNP demo</h4>
+          <p class="note">A tiny taste of the game: the computer has picked a secret 4-digit number (digits can repeat). Guess it — each clue tells you how many digits are correct and in the right position, and how many are correct but in the wrong position. The full game is live at <a href="https://gnpapp.vercel.app" target="_blank" rel="noreferrer">gnpapp.vercel.app</a>.</p>
+          <form id="gnp-form" class="gnp-form" novalidate>
+            <label for="gnp-guess">Your 4-digit guess</label>
+            <div class="gnp-controls">
+              <input id="gnp-guess" name="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 1234" aria-describedby="gnp-feedback">
+              <button class="reset gnp-guess-btn" type="submit">Guess</button>
+              <button class="reset gnp-new-btn" id="gnp-new" type="button">New game</button>
+            </div>
+          </form>
+          <p id="gnp-feedback" class="gnp-feedback" role="status" aria-live="polite">Make your first guess.</p>
+          <ol id="gnp-history" class="gnp-history" aria-label="Guess history"></ol>
         </div>
       </div>
     </section>
@@ -154,7 +152,7 @@
     <div class="closing">
       <span class="dk" aria-hidden="true">DK</span>
       <h2>Let’s build something that <span class="lime">has to work.</span></h2>
-      <p>Start with the featured work, try GNP live, or browse the code on GitHub.</p>
+      <p>Play GNP live, browse the code on GitHub, or start with the featured work above.</p>
       <a class="btn" href="#work">Back to featured work ↑</a>
     </div>
   </main>

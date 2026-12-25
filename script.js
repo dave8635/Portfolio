@@ -1,39 +1,90 @@
-// Mini inventory demo (sample data only)
+// Mini GNP demo: guess the computer's secret 4-digit number.
+// Feedback: digits correct AND in the right position, plus digits
+// correct but in the wrong position (counted without double-counting).
 (function () {
-  var initial = [18, 7, 3];
-  var rows = document.querySelectorAll(".demo-row");
-  if (!rows.length) return;
+  var form = document.querySelector("#gnp-form");
+  if (!form) return;
+  var input = document.querySelector("#gnp-guess");
+  var feedback = document.querySelector("#gnp-feedback");
+  var history = document.querySelector("#gnp-history");
+  var newBtn = document.querySelector("#gnp-new");
+  var secret = "";
+  var guesses = 0;
+  var won = false;
 
-  function render(row, qty) {
-    row.querySelector("output").textContent = qty;
-    var status = row.querySelector(".status");
-    if (qty === 0) {
-      status.textContent = "Out of stock";
-      status.classList.add("low");
-    } else if (qty <= 3) {
-      status.textContent = "Low stock";
-      status.classList.add("low");
-    } else {
-      status.textContent = "In stock";
-      status.classList.remove("low");
+  function newSecret() {
+    var digits = "";
+    for (var i = 0; i < 4; i++) {
+      digits += Math.floor(Math.random() * 10);
     }
-    row.dataset.qty = qty;
+    return digits;
   }
 
-  rows.forEach(function (row, i) {
-    render(row, initial[i] || 0);
-    row.querySelector("[data-dec]").addEventListener("click", function () {
-      render(row, Math.max(0, Number(row.dataset.qty) - 1));
-    });
-    row.querySelector("[data-inc]").addEventListener("click", function () {
-      render(row, Number(row.dataset.qty) + 1);
-    });
+  function score(guess, secretDigits) {
+    var exact = 0;
+    var guessLeft = {};
+    var secretLeft = {};
+    for (var i = 0; i < 4; i++) {
+      if (guess[i] === secretDigits[i]) {
+        exact++;
+      } else {
+        guessLeft[guess[i]] = (guessLeft[guess[i]] || 0) + 1;
+        secretLeft[secretDigits[i]] = (secretLeft[secretDigits[i]] || 0) + 1;
+      }
+    }
+    var misplaced = 0;
+    for (var digit in guessLeft) {
+      misplaced += Math.min(guessLeft[digit], secretLeft[digit] || 0);
+    }
+    return { exact: exact, misplaced: misplaced };
+  }
+
+  function start() {
+    secret = newSecret();
+    guesses = 0;
+    won = false;
+    history.innerHTML = "";
+    input.value = "";
+    input.disabled = false;
+    feedback.textContent = "Make your first guess.";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (won) return;
+    var guess = input.value.trim();
+    if (!/^[0-9]{4}$/.test(guess)) {
+      feedback.textContent = "Enter exactly 4 digits, for example 1234.";
+      input.focus();
+      return;
+    }
+    guesses++;
+    var result = score(guess, secret);
+    var item = document.createElement("li");
+    if (result.exact === 4) {
+      won = true;
+      item.textContent = guess + " — cracked it!";
+      feedback.textContent =
+        "You cracked it in " + guesses + (guesses === 1 ? " guess" : " guesses") +
+        "! The secret was " + secret + ". Play the full game at gnpapp.vercel.app, or start a new game.";
+      input.disabled = true;
+    } else {
+      item.textContent =
+        guess + " — " + result.exact + " in the right position, " +
+        result.misplaced + " correct but in the wrong position.";
+      feedback.textContent =
+        "Guess " + guesses + ": " + result.exact + " in the right position, " +
+        result.misplaced + " correct but in the wrong position. Try again.";
+    }
+    history.appendChild(item);
+    input.value = "";
+    if (!won) input.focus();
   });
 
-  var reset = document.querySelector("#demo-reset");
-  if (reset) {
-    reset.addEventListener("click", function () {
-      rows.forEach(function (row, i) { render(row, initial[i] || 0); });
-    });
-  }
+  if (newBtn) newBtn.addEventListener("click", function () {
+    start();
+    input.focus();
+  });
+
+  start();
 })();
