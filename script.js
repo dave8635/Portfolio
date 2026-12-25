@@ -1,43 +1,39 @@
-const yearEl = document.querySelector("#year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+// Mini inventory demo (sample data only)
+(function () {
+  var initial = [18, 7, 3];
+  var rows = document.querySelectorAll(".demo-row");
+  if (!rows.length) return;
 
-const themeToggle = document.querySelector("#theme-toggle");
-const savedTheme = localStorage.getItem("portfolio-theme");
-
-if (savedTheme === "dark") {
-  document.body.classList.add("dark");
-}
-
-themeToggle?.addEventListener("click", () => {
-  const isDark = document.body.classList.toggle("dark");
-  localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
-});
-
-let stock = 12;
-const stockCount = document.querySelector("#stock-count");
-const stockMessage = document.querySelector("#stock-message");
-
-function renderStock() {
-  if (stockCount) stockCount.textContent = stock;
-  if (!stockMessage) return;
-
-  if (stock === 0) {
-    stockMessage.textContent = "Out of stock — time to reorder.";
-  } else if (stock <= 3) {
-    stockMessage.textContent = "Low stock warning.";
-  } else {
-    stockMessage.textContent = "Stock looks healthy.";
+  function render(row, qty) {
+    row.querySelector("output").textContent = qty;
+    var status = row.querySelector(".status");
+    if (qty === 0) {
+      status.textContent = "Out of stock";
+      status.classList.add("low");
+    } else if (qty <= 3) {
+      status.textContent = "Low stock";
+      status.classList.add("low");
+    } else {
+      status.textContent = "In stock";
+      status.classList.remove("low");
+    }
+    row.dataset.qty = qty;
   }
-}
 
-document.querySelector("#add-stock")?.addEventListener("click", () => {
-  stock += 1;
-  renderStock();
-});
+  rows.forEach(function (row, i) {
+    render(row, initial[i] || 0);
+    row.querySelector("[data-dec]").addEventListener("click", function () {
+      render(row, Math.max(0, Number(row.dataset.qty) - 1));
+    });
+    row.querySelector("[data-inc]").addEventListener("click", function () {
+      render(row, Number(row.dataset.qty) + 1);
+    });
+  });
 
-document.querySelector("#sell-stock")?.addEventListener("click", () => {
-  stock = Math.max(0, stock - 1);
-  renderStock();
-});
-
-renderStock();
+  var reset = document.querySelector("#demo-reset");
+  if (reset) {
+    reset.addEventListener("click", function () {
+      rows.forEach(function (row, i) { render(row, initial[i] || 0); });
+    });
+  }
+})();
