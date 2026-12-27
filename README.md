@@ -9,8 +9,9 @@ offset shadow. Dark mode follows your system setting.
 
 ## Featured work
 
-- **GNP (Guess Number Position)** — a two-player number-guessing game with
-  real-time multiplayer, Pass & Play, and Play vs AI, built with Next.js,
+- **GNP (Guess Number Position)** — a real-time guessing game for 2–20
+  players, with rotation mode, resume after reload, and head-to-head
+  records, plus Pass & Play and Play vs AI, built with Next.js,
   TypeScript, and Supabase. Live at
   [gnpapp.vercel.app](https://gnpapp.vercel.app). The featured section
   includes a small playable mini demo.
